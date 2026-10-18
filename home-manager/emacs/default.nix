@@ -9,47 +9,23 @@ in
     extraPackages =
       epkgs: with epkgs; [
         # UI
-        batppuccin
-        spaceline
-        centaur-tabs
-        dashboard
-
-        # Explorer
-        treemacs
-        treemacs-nerd-icons
+	doom-themes
+	treemacs
 
         # Completion
-        vertico
-        vertico-posframe
-        marginalia
-        nerd-icons-completion
-        orderless
-        consult
-        consult-ghq
-        corfu
-        embark
-        embark-consult
-        puni
-
-        # LSP
-        treesit-grammars.with-all-grammars
-        nix-ts-mode
-        go-mode
-        rust-mode
-	typescript-mode
-
-        # Git
-        magit
-
-	# Org
-	org-roam
+	vertico
+	orderless
+	cape
+	corfu
 	
-        # Other
-        envrc
-        winum
-        google-translate
-	evil
-	imenu-list
+	# Language
+        rust-mode
+
+	# Git
+	magit
+
+	# Other
+	direnv
       ];
   };
   home.file.".emacs.d/early-init.el".text = tangle (builtins.readFile ./early-init.org);

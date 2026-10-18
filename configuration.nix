@@ -10,6 +10,8 @@
   ];
 
   boot.loader.systemd-boot.enable = true;
+  # /boot (ESP) が 300M しかなく、linux-t2 の initrd は 1 つ約 44M あるため世代数を絞る
+  boot.loader.systemd-boot.configurationLimit = 3;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot";
 

@@ -1,14 +1,12 @@
-* Emacs configuration
+* Emacs Configuration
 
-** Emacs
-
-*** font
+** Header
 
 #+begin_src emacs-lisp :tangle yes
-  (set-face-attribute 'default nil :family "HackGen Console NF" :height 120)
+;;; -*- lexical-binding: t; -*-
 #+end_src
 
-*** don't create backup files and lock files
+** Emacs
 
 #+begin_src emacs-lisp :tangle yes
   (setq make-backup-files nil)
@@ -16,76 +14,22 @@
   (setq create-lockfiles nil)
 #+end_src
 
-*** line number
-
-#+begin_src emacs-lisp :tangle yes
-  (global-display-line-numbers-mode 1)
-  (setq display-line-numbers-type 'relative)
-#+end_src
-
 ** UI
 
-*** batppuccin
+*** doom-themes
 
 #+begin_src emacs-lisp :tangle yes
-  (use-package batppuccin
+  (use-package doom-themes
     :ensure nil
     :config
-    (load-theme 'batppuccin-mocha t))
+    (load-theme 'doom-one t))
 #+end_src
-
-*** spaceline
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package spaceline
-    :ensure nil
-    :init
-    (setq powerline-default-separator 'wave)
-    :config
-    (require 'spaceline-config)
-    (spaceline-emacs-theme))
-#+end_src
-
-*** centaur-tabs
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package centaur-tabs
-    :ensure nil
-    :demand
-    :init
-    (setq centaur-tabs-style "wave")
-    (setq centaur-tabs-set-bar 'under)
-    :config
-    (centaur-tabs-mode t)
-    :bind
-    ("C-<prior>" . centaur-tabs-backward)
-    ("C-<next>" . centaur-tabs-forward))
-#+end_src
-
-*** dashboard
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package dashboard
-    :ensure nil
-    :config
-    (dashboard-setup-startup-hook))
-#+end_src
-
-** Explorer
 
 *** treemacs
 
 #+begin_src emacs-lisp :tangle yes
   (use-package treemacs
     :ensure nil)
-#+end_src
-
-*** treemacs-nerd-icons
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package treemacs-nerd-icons
-    :ensure nil
-    :config(treemacs-nerd-icons-config))
 #+end_src
 
 ** Completion
@@ -99,43 +43,6 @@
     (vertico-mode))
 #+end_src
 
-*** vertico-posframe
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package vertico-posframe
-    :ensure nil
-    :init
-    (vertico-posframe-mode))
-#+end_src
-
-*** savehist
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package savehist
-    :ensure nil
-    :init
-    (savehist-mode))
-#+end_src
-
-*** marginalia
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package marginalia
-    :ensure nil
-    :init
-    (marginalia-mode))
-#+end_src
-
-*** nerd-icons-completion
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package nerd-icons-completion
-    :after marginalia
-    :config
-    (nerd-icons-completion-mode)
-    (add-hook 'marginalia-mode-hook #'nerd-icons-completion-marginalia-setup))
-#+end_src
-
 *** orderless
 
 #+begin_src emacs-lisp :tangle yes
@@ -146,18 +53,13 @@
     (completion-category-overrides '((file (styles basic partial-completion)))))
 #+end_src
 
-*** consult
+*** cape
 
 #+begin_src emacs-lisp :tangle yes
-  (use-package consult
-    :ensure nil)
-#+end_src
-
-*** consult-ghq
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package consult-ghq
-    :ensure nil)
+  (use-package cape
+    :ensure nil
+    :config
+    (setq cape-dabbrev-min-length 1))
 #+end_src
 
 *** corfu
@@ -165,39 +67,16 @@
 #+begin_src emacs-lisp :tangle yes
   (use-package corfu
     :ensure nil
-    :custom
-    (corfu-auto t)
-    :init
-    (global-corfu-mode))
+    :config
+    (setq corfu-auto t)
+    (setq corfu-auto-delay 0.05)
+    (setq corfu-auto-prefix 1)
+    (setq corfu-cycle t)
+    (setq corfu-preselect 'prompt)
+    (setq completion-ignore-case t))
 #+end_src
 
-*** embark
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package embark
-    :ensure nil
-    :bind
-    ("C-." . embark-act)
-    ("C-;" . embark-dwim))
-#+end_src
-
-*** embark-consult
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package embark-consult
-    :ensure nil)
-#+end_src
-
-*** puni
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package puni
-    :ensure nil
-    :init
-    (puni-global-mode))
-#+end_src
-
-** LSP
+** Language
 
 *** eglot
 
@@ -205,123 +84,31 @@
   (use-package eglot
     :ensure nil
     :config
-    (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd")))
-    (add-to-list 'eglot-server-programs '(go-mode . ("gopls")))
     (add-to-list 'eglot-server-programs '(rust-mode . ("rust-analyzer")))
-    (add-to-list 'eglot-server-programs '(typescript-mode . ("typescript-language-server")))
     :hook
-    (nix-ts-mode . eglot-ensure)
-    (go-mode . eglot-ensure)
-    (rust-mode . eglot-ensure)
-    (typescript-mode . eglot-ensure))
+    (rust-mode . eglot-ensure))
 #+end_src
 
-*** nix-ts-mode
+*** rust-mode
 
 #+begin_src emacs-lisp :tangle yes
-  (use-package nix-ts-mode
-    :mode "\\.nix\\'")
-#+end_src
-
-*** go-mode
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package go-mode
-    :mode "\\.go\\'")
-#+end_src
-
-*** flymake
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package flymake
+  (use-package rust-mode
     :ensure nil
-    :init
-    (flymake-mode))
+    :mode "\\.rs\\'")
 #+end_src
 
 ** Git
-
-*** magit
 
 #+begin_src emacs-lisp :tangle yes
   (use-package magit
     :ensure nil)
 #+end_src
 
-** Org
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package org-roam
-    :ensure nil
-    :config
-    (setq org-roam-directory "~/org/org-roam")
-    (org-roam-db-autosync-mode))
-#+end_src
-
 ** Other
 
-*** envrc
-
 #+begin_src emacs-lisp :tangle yes
-  (use-package envrc
-    :ensure nil
-    :hook
-    (after-init . envrc-global-mode))
-#+end_src
-
-*** winum
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package winum
-    :ensure nil
-    :init
-    (winum-mode))
-#+end_src
-
-*** autorevert
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package autorevert
+  (use-package direnv
     :ensure nil
     :config
-    (global-auto-revert-mode))
-#+end_src
-
-*** which-key
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package which-key
-    :ensure nil
-    :config
-    (which-key-mode))
-#+end_src
-
-*** google-translate
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package google-translate
-    :ensure nil
-    :bind
-    ("C-c t" . google-translate-smooth-translate)
-    :custom
-    (setq google-translate-translation-directions-alist . '(("en" . "ja")
-  							  ("ja" . "en"))))
-#+end_src
-
-*** evil
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package evil
-    :ensure nil
-    :custom
-    (evil-want-C-u-scroll t)
-    :config
-    (evil-mode t))
-#+end_src
-
-*** imenu-list
-
-#+begin_src emacs-lisp :tangle yes
-  (use-package imenu-list
-    :ensure nil)
+    (direnv-mode))
 #+end_src
