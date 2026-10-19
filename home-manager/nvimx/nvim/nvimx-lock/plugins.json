@@ -68,57 +68,21 @@
       "tag": null,
       "version": null
     },
-    "cmigemo.nvim": {
-      "branch": null,
-      "build": {
-        "kind": "none"
-      },
-      "commit": null,
-      "dependencies": [],
-      "inputName": "cmigemo-nvim",
-      "pin": null,
-      "resolvedRef": null,
-      "source": {
-        "owner": "levnas",
-        "repo": "cmigemo.nvim",
-        "type": "github"
-      },
-      "tag": null,
-      "version": null
-    },
-    "crates.nvim": {
-      "branch": null,
-      "build": {
-        "kind": "none"
-      },
-      "commit": null,
-      "dependencies": [],
-      "inputName": "crates-nvim",
-      "pin": null,
-      "resolvedRef": null,
-      "source": {
-        "owner": "saecki",
-        "repo": "crates.nvim",
-        "type": "github"
-      },
-      "tag": "stable",
-      "version": null
-    },
-    "flash.nvim": {
+    "dropbar.nvim": {
       "branch": null,
       "build": {
         "kind": "none"
       },
       "commit": null,
       "dependencies": [
-        "cmigemo.nvim"
+        "telescope-fzf-native.nvim"
       ],
-      "inputName": "flash-nvim",
+      "inputName": "dropbar-nvim",
       "pin": null,
       "resolvedRef": null,
       "source": {
-        "owner": "folke",
-        "repo": "flash.nvim",
+        "owner": "bekaboo",
+        "repo": "dropbar.nvim",
         "type": "github"
       },
       "tag": null,
@@ -142,58 +106,19 @@
       "tag": null,
       "version": null
     },
-    "gitsigns.nvim": {
+    "indent-blankline.nvim": {
       "branch": null,
       "build": {
         "kind": "none"
       },
       "commit": null,
       "dependencies": [],
-      "inputName": "gitsigns-nvim",
+      "inputName": "indent-blankline-nvim",
       "pin": null,
       "resolvedRef": null,
       "source": {
-        "owner": "lewis6991",
-        "repo": "gitsigns.nvim",
-        "type": "github"
-      },
-      "tag": null,
-      "version": null
-    },
-    "go.nvim": {
-      "branch": null,
-      "build": {
-        "kind": "none"
-      },
-      "commit": null,
-      "dependencies": [
-        "guihua.lua",
-        "nvim-lspconfig"
-      ],
-      "inputName": "go-nvim",
-      "pin": null,
-      "resolvedRef": null,
-      "source": {
-        "owner": "ray-x",
-        "repo": "go.nvim",
-        "type": "github"
-      },
-      "tag": null,
-      "version": null
-    },
-    "guihua.lua": {
-      "branch": null,
-      "build": {
-        "kind": "none"
-      },
-      "commit": null,
-      "dependencies": [],
-      "inputName": "guihua-lua",
-      "pin": null,
-      "resolvedRef": null,
-      "source": {
-        "owner": "ray-x",
-        "repo": "guihua.lua",
+        "owner": "lukas-reineke",
+        "repo": "indent-blankline.nvim",
         "type": "github"
       },
       "tag": null,
@@ -205,7 +130,9 @@
         "kind": "none"
       },
       "commit": null,
-      "dependencies": [],
+      "dependencies": [
+        "plenary.nvim"
+      ],
       "inputName": "lazygit-nvim",
       "pin": null,
       "resolvedRef": null,
@@ -255,19 +182,23 @@
       "tag": null,
       "version": null
     },
-    "mini.surround": {
-      "branch": null,
+    "neo-tree.nvim": {
+      "branch": "v3.x",
       "build": {
         "kind": "none"
       },
       "commit": null,
-      "dependencies": [],
-      "inputName": "mini-surround",
+      "dependencies": [
+        "nui.nvim",
+        "nvim-web-devicons",
+        "plenary.nvim"
+      ],
+      "inputName": "neo-tree-nvim",
       "pin": null,
       "resolvedRef": null,
       "source": {
-        "owner": "nvim-mini",
-        "repo": "mini.surround",
+        "owner": "nvim-neo-tree",
+        "repo": "neo-tree.nvim",
         "type": "github"
       },
       "tag": null,
@@ -305,7 +236,7 @@
       "pin": null,
       "resolvedRef": null,
       "source": {
-        "owner": "muniftanjim",
+        "owner": "MunifTanjim",
         "repo": "nui.nvim",
         "type": "github"
       },
@@ -348,24 +279,6 @@
       "tag": null,
       "version": null
     },
-    "nvim-treesitter": {
-      "branch": null,
-      "build": {
-        "kind": "none"
-      },
-      "commit": null,
-      "dependencies": [],
-      "inputName": "nvim-treesitter",
-      "pin": null,
-      "resolvedRef": null,
-      "source": {
-        "owner": "nvim-treesitter",
-        "repo": "nvim-treesitter",
-        "type": "github"
-      },
-      "tag": null,
-      "version": null
-    },
     "nvim-web-devicons": {
       "branch": null,
       "build": {
@@ -384,57 +297,38 @@
       "tag": null,
       "version": null
     },
-    "oil.nvim": {
-      "branch": null,
-      "build": {
-        "kind": "none"
-      },
-      "commit": null,
-      "dependencies": [
-        "nvim-web-devicons"
-      ],
-      "inputName": "oil-nvim",
-      "pin": null,
-      "resolvedRef": null,
-      "source": {
-        "owner": "stevearc",
-        "repo": "oil.nvim",
-        "type": "github"
-      },
-      "tag": null,
-      "version": null
-    },
-    "snacks.nvim": {
+    "plenary.nvim": {
       "branch": null,
       "build": {
         "kind": "none"
       },
       "commit": null,
       "dependencies": [],
-      "inputName": "snacks-nvim",
+      "inputName": "plenary-nvim",
       "pin": null,
       "resolvedRef": null,
       "source": {
-        "owner": "folke",
-        "repo": "snacks.nvim",
+        "owner": "nvim-lua",
+        "repo": "plenary.nvim",
         "type": "github"
       },
       "tag": null,
       "version": null
     },
-    "trouble.nvim": {
+    "telescope-fzf-native.nvim": {
       "branch": null,
       "build": {
-        "kind": "none"
+        "cmd": "make",
+        "kind": "shell"
       },
       "commit": null,
       "dependencies": [],
-      "inputName": "trouble-nvim",
+      "inputName": "telescope-fzf-native-nvim",
       "pin": null,
       "resolvedRef": null,
       "source": {
-        "owner": "folke",
-        "repo": "trouble.nvim",
+        "owner": "nvim-telescope",
+        "repo": "telescope-fzf-native.nvim",
         "type": "github"
       },
       "tag": null,

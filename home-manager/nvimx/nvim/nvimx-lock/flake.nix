@@ -17,32 +17,16 @@
       url = "github:catppuccin/nvim";
       flake = false;
     };
-    cmigemo-nvim = {
-      url = "github:levnas/cmigemo.nvim";
-      flake = false;
-    };
-    crates-nvim = {
-      url = "github:saecki/crates.nvim/refs/tags/stable";
-      flake = false;
-    };
-    flash-nvim = {
-      url = "github:folke/flash.nvim";
+    dropbar-nvim = {
+      url = "github:bekaboo/dropbar.nvim";
       flake = false;
     };
     friendly-snippets = {
       url = "github:rafamadriz/friendly-snippets";
       flake = false;
     };
-    gitsigns-nvim = {
-      url = "github:lewis6991/gitsigns.nvim";
-      flake = false;
-    };
-    go-nvim = {
-      url = "github:ray-x/go.nvim";
-      flake = false;
-    };
-    guihua-lua = {
-      url = "github:ray-x/guihua.lua";
+    indent-blankline-nvim = {
+      url = "github:lukas-reineke/indent-blankline.nvim";
       flake = false;
     };
     lazygit-nvim = {
@@ -57,8 +41,8 @@
       url = "github:nvim-mini/mini.pairs";
       flake = false;
     };
-    mini-surround = {
-      url = "github:nvim-mini/mini.surround";
+    neo-tree-nvim = {
+      url = "github:nvim-neo-tree/neo-tree.nvim/v3.x";
       flake = false;
     };
     noice-nvim = {
@@ -66,7 +50,7 @@
       flake = false;
     };
     nui-nvim = {
-      url = "github:muniftanjim/nui.nvim";
+      url = "github:MunifTanjim/nui.nvim";
       flake = false;
     };
     nvim-lspconfig = {
@@ -77,24 +61,16 @@
       url = "github:rcarriga/nvim-notify";
       flake = false;
     };
-    nvim-treesitter = {
-      url = "github:nvim-treesitter/nvim-treesitter";
-      flake = false;
-    };
     nvim-web-devicons = {
       url = "github:nvim-tree/nvim-web-devicons";
       flake = false;
     };
-    oil-nvim = {
-      url = "github:stevearc/oil.nvim";
+    plenary-nvim = {
+      url = "github:nvim-lua/plenary.nvim";
       flake = false;
     };
-    snacks-nvim = {
-      url = "github:folke/snacks.nvim";
-      flake = false;
-    };
-    trouble-nvim = {
-      url = "github:folke/trouble.nvim";
+    telescope-fzf-native-nvim = {
+      url = "github:nvim-telescope/telescope-fzf-native.nvim";
       flake = false;
     };
   };
