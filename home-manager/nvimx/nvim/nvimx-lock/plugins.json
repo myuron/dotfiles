@@ -68,6 +68,46 @@
       "tag": null,
       "version": null
     },
+    "claude-code.nvim": {
+      "branch": null,
+      "build": {
+        "kind": "none"
+      },
+      "commit": null,
+      "dependencies": [
+        "plenary.nvim"
+      ],
+      "inputName": "claude-code-nvim",
+      "pin": null,
+      "resolvedRef": null,
+      "source": {
+        "owner": "greggh",
+        "repo": "claude-code.nvim",
+        "type": "github"
+      },
+      "tag": null,
+      "version": null
+    },
+    "diffview.nvim": {
+      "branch": null,
+      "build": {
+        "kind": "none"
+      },
+      "commit": null,
+      "dependencies": [
+        "nvim-web-devicons"
+      ],
+      "inputName": "diffview-nvim",
+      "pin": null,
+      "resolvedRef": null,
+      "source": {
+        "owner": "sindrets",
+        "repo": "diffview.nvim",
+        "type": "github"
+      },
+      "tag": null,
+      "version": null
+    },
     "dropbar.nvim": {
       "branch": null,
       "build": {
@@ -101,6 +141,24 @@
       "source": {
         "owner": "rafamadriz",
         "repo": "friendly-snippets",
+        "type": "github"
+      },
+      "tag": null,
+      "version": null
+    },
+    "gitsigns.nvim": {
+      "branch": null,
+      "build": {
+        "kind": "none"
+      },
+      "commit": null,
+      "dependencies": [],
+      "inputName": "gitsigns-nvim",
+      "pin": null,
+      "resolvedRef": null,
+      "source": {
+        "owner": "lewis6991",
+        "repo": "gitsigns.nvim",
         "type": "github"
       },
       "tag": null,
@@ -279,6 +337,45 @@
       "tag": null,
       "version": null
     },
+    "nvim-scrollbar": {
+      "branch": "v1",
+      "build": {
+        "kind": "none"
+      },
+      "commit": null,
+      "dependencies": [
+        "catppuccin",
+        "gitsigns.nvim"
+      ],
+      "inputName": "nvim-scrollbar",
+      "pin": null,
+      "resolvedRef": null,
+      "source": {
+        "owner": "petertriho",
+        "repo": "nvim-scrollbar",
+        "type": "github"
+      },
+      "tag": null,
+      "version": null
+    },
+    "nvim-treesitter": {
+      "branch": "main",
+      "build": {
+        "kind": "none"
+      },
+      "commit": null,
+      "dependencies": [],
+      "inputName": "nvim-treesitter",
+      "pin": null,
+      "resolvedRef": null,
+      "source": {
+        "owner": "nvim-treesitter",
+        "repo": "nvim-treesitter",
+        "type": "github"
+      },
+      "tag": null,
+      "version": null
+    },
     "nvim-web-devicons": {
       "branch": null,
       "build": {
@@ -333,6 +430,45 @@
       },
       "tag": null,
       "version": null
+    },
+    "telescope.nvim": {
+      "branch": null,
+      "build": {
+        "kind": "none"
+      },
+      "commit": null,
+      "dependencies": [
+        "plenary.nvim",
+        "telescope-fzf-native.nvim"
+      ],
+      "inputName": "telescope-nvim",
+      "pin": null,
+      "resolvedRef": "refs/tags/v0.2.2",
+      "source": {
+        "owner": "nvim-telescope",
+        "repo": "telescope.nvim",
+        "type": "github"
+      },
+      "tag": null,
+      "version": "*"
+    },
+    "toggleterm.nvim": {
+      "branch": null,
+      "build": {
+        "kind": "none"
+      },
+      "commit": null,
+      "dependencies": [],
+      "inputName": "toggleterm-nvim",
+      "pin": null,
+      "resolvedRef": "refs/tags/v2.13.1",
+      "source": {
+        "owner": "akinsho",
+        "repo": "toggleterm.nvim",
+        "type": "github"
+      },
+      "tag": null,
+      "version": "*"
     }
   },
   "schemaVersion": 1,

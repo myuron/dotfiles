@@ -9,23 +9,24 @@ in
     extraPackages =
       epkgs: with epkgs; [
         # UI
-	doom-themes
-	treemacs
+        doom-themes
+        treemacs
 
         # Completion
-	vertico
-	orderless
-	cape
-	corfu
-	
-	# Language
+        vertico
+        marginalia
+        orderless
+        cape
+        corfu
+
+        # Language
         rust-mode
 
-	# Git
-	magit
+        # Git
+        magit
 
-	# Other
-	direnv
+        # Other
+        direnv
       ];
   };
   home.file.".emacs.d/early-init.el".text = tangle (builtins.readFile ./early-init.org);

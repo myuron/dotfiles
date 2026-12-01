@@ -82,6 +82,10 @@
   };
 
   programs.niri.enable = true;
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
   programs.nano.enable = false;
   environment.systemPackages = with pkgs; [
     waybar
@@ -212,10 +216,12 @@
             # skk 側は InitialInputMode=Latin なので、常時有効でも入力は ASCII のまま。
             # 以降は SKK 本来の Ctrl+J (かな) / l (英数) だけで完結する。
             "ActiveByDefault" = "True";
-            # IM の状態をプログラム単位ではなくセッション全体で共有する。
-            # 既定の "No" だと Firefox で skk を ON にしても WezTerm 側は
-            # keyboard-us のまま取り残される。
-            "ShareInputState" = "All";
+            # IM の状態は共有しない (かな/英数モードはアプリごと)。
+            # fcitx5-skk 5.1.11 は "All"/"Program" だと新しい InputContext を作るたびに
+            # SkkState::copyTo -> notify::input-mode -> Instance::inputMethod で SEGV する
+            # (2026-10-19 確認、上流未修正)。ActiveByDefault=True なので各アプリとも
+            # skk で始まり、keyboard-us に取り残されることはない。
+            "ShareInputState" = "No";
           };
         };
         inputMethod = {

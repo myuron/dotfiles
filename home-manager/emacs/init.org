@@ -43,6 +43,15 @@
     (vertico-mode))
 #+end_src
 
+*** marginalia
+
+#+begin_src emacs-lisp :tangle yes
+  (use-package marginalia
+    :ensure nil
+    :init
+    (marginalia-mode))
+#+end_src
+
 *** orderless
 
 #+begin_src emacs-lisp :tangle yes

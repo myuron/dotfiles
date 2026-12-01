@@ -1,4 +1,9 @@
-{ pkgs, noctalia, ... }:
+{
+  pkgs,
+  noctalia,
+  llm-agents,
+  ...
+}:
 {
   home = {
     username = "myuron";
@@ -37,6 +42,8 @@
       herdr
       claude-agent-acp
       llm-agents.claude-desktop
+      llm-agents.herdr-app
+      llm-agents.herdr-core
 
       # browser
       google-chrome
@@ -58,8 +65,13 @@
       nb
       drawio
       cmigemo
-      viddy
+      # nixpkgs の viddy 1.3.1 が sqlite を buildInputs に持たずリンクに失敗するため追加する。
+      # nixpkgs 側で修正されたら素の viddy に戻す。
+      (viddy.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ sqlite ];
+      }))
       bluetui
+      obsidian
 
       whitesur-gtk-theme
       pkgs.quickshell
@@ -82,6 +94,8 @@
     ./zoxide.nix
     ./firefox.nix
     ./nb
+    ./herdr
+    ./kugutsu
   ];
   programs.home-manager.enable = true;
   catppuccin = {

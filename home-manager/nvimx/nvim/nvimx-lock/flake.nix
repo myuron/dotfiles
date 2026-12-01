@@ -17,12 +17,24 @@
       url = "github:catppuccin/nvim";
       flake = false;
     };
+    claude-code-nvim = {
+      url = "github:greggh/claude-code.nvim";
+      flake = false;
+    };
+    diffview-nvim = {
+      url = "github:sindrets/diffview.nvim";
+      flake = false;
+    };
     dropbar-nvim = {
       url = "github:bekaboo/dropbar.nvim";
       flake = false;
     };
     friendly-snippets = {
       url = "github:rafamadriz/friendly-snippets";
+      flake = false;
+    };
+    gitsigns-nvim = {
+      url = "github:lewis6991/gitsigns.nvim";
       flake = false;
     };
     indent-blankline-nvim = {
@@ -61,6 +73,14 @@
       url = "github:rcarriga/nvim-notify";
       flake = false;
     };
+    nvim-scrollbar = {
+      url = "github:petertriho/nvim-scrollbar/v1";
+      flake = false;
+    };
+    nvim-treesitter = {
+      url = "github:nvim-treesitter/nvim-treesitter/main";
+      flake = false;
+    };
     nvim-web-devicons = {
       url = "github:nvim-tree/nvim-web-devicons";
       flake = false;
@@ -71,6 +91,14 @@
     };
     telescope-fzf-native-nvim = {
       url = "github:nvim-telescope/telescope-fzf-native.nvim";
+      flake = false;
+    };
+    telescope-nvim = {
+      url = "github:nvim-telescope/telescope.nvim/refs/tags/v0.2.2";
+      flake = false;
+    };
+    toggleterm-nvim = {
+      url = "github:akinsho/toggleterm.nvim/refs/tags/v2.13.1";
       flake = false;
     };
   };

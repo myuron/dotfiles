@@ -3,10 +3,12 @@
     extra-substituters = [
       "https://cache.soopy.moe"
       "https://noctalia.cachix.org"
+      "https://cache.numtide.com"
     ];
     extra-trusted-public-keys = [
       "cache.soopy.moe-1:0RZVsQeR+GOh0VQI9rvnHz55nVXkFardDqfm4+afjPo="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
     ];
   };
 
@@ -14,7 +16,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     # T2 カーネルを cache.soopy.moe にある linux-t2 6.18.46 に固定するための nixpkgs。
     # hydra.soopy.moe 廃止でキャッシュが更新されていないため、通常の nixpkgs に追従させると
-    # カーネルのローカルビルドになる。キャッシュ復活を確認したらこの入力と nix/t2-kernel.nix を削除する。
+    # カーネルのローカルビルドになる。キャッシュ復活を確認したらこの入力と nixos/t2-kernel.nix を削除する。
     nixpkgs-t2.url = "github:NixOS/nixpkgs/9fbb54b33e91ee4ca368e35a78e0613c720600b3";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     home-manager.url = "github:nix-community/home-manager";
@@ -35,6 +37,7 @@
       url = "github:evanlucas/fish-kubectl-completions";
       flake = false;
     };
+    kugutsu.url = "github:myuron/kugutsu";
   };
 
   outputs =
@@ -53,6 +56,7 @@
       hermes-agent,
       nix-claude-code,
       fish-kubectl-completions,
+      kugutsu,
       ...
     }:
     let
@@ -96,11 +100,11 @@
         inherit pkgs;
         specialArgs = { inherit pkgsT2 nixos-hardware; };
         modules = [
-          ./configuration.nix
-          ./nix/substituter.nix
+          ./nixos/configuration.nix
+          ./nixos/substituter.nix
           nixos-hardware.nixosModules.apple-t2
           hermes-agent.nixosModules.default
-          ./nix/t2-kernel.nix
+          ./nixos/t2-kernel.nix
         ];
       };
 
@@ -115,6 +119,7 @@
           nvimx.homeModules.nvimx
           noctalia.homeModules.default
           catppuccin.homeModules.catppuccin
+          kugutsu.homeManagerModules.default
         ];
       };
 

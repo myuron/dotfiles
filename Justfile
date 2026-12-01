@@ -1,4 +1,8 @@
 update:
   nix flake update
-  nix run .#nixos
+
+home:
   nix run .#home
+
+nixos:
+  nix run .#nixos

@@ -1,3 +1,4 @@
 vim.lsp.enable({
-  "rust_analyzer"
+  "rust_analyzer",
+  "gopls"
 })
